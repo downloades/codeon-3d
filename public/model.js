@@ -41,3 +41,9 @@ export function blocksWalking(o,x,z,pad=.12){if(o.y>=1.25||['poster','board','tv
 
 // A booth label represents the entire booth, including attached and separate equipment.
 export function boothInventory(part,anchor){const objects=part.objects.filter(o=>anchor.type==='poster'?o.id===anchor.id:anchor.category==='photo'?o.category==='photo':o.category===anchor.category&&o.name===anchor.name);const counts={};const add=type=>counts[type]=(counts[type]||0)+1;for(const o of objects){add(o.type);if(['desk','table'].includes(o.type)){if(o.chair)add('chair');if(o.laptop)add('laptop')}}return {objects,counts}}
+
+// Saved routes are scoped to the event session, independent of the shared layout.
+export const routesForPart=(routes,part)=>routes.filter(r=>r.part===part);
+export const routeForPart=(route,part)=>route?.part===part?route:null;
+export const PLAYBACK_SPEEDS=[.25,.5,.75,1,1.25,1.5,1.75,2];
+export const playbackSpeed=value=>PLAYBACK_SPEEDS.includes(Number(value))?Number(value):1;
